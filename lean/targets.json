@@ -24,6 +24,30 @@
           "value": "该等式将嵌套边界子匹配的有理函数公式延拓到可容纳该事件的最小圆柱。由式 (2.8)，共同的边界值是 k 阶交错符号矩阵数的倒数。"
         }
       },
+      "review": {
+        "boundary_cases": "The equality starts at k = 2. The right side is within the open range for index k−1. For the left side, §5.4 shows that the denominators are nonzero at k.",
+        "correspondence": {
+          "conclusion": "At each integer k ≥ 2, both R_k and R_(k−1) are specialized at k and Lean asserts the equality in the direction requested by (1.2).",
+          "correspondence": "Theorem 1.2 provides the family and its values on an infinite integer tail for each m ≥ 1. Those values determine each rational function uniquely, and §5.4 gives its regular boundary evaluation.",
+          "definitions": "Definition 2.3 fixes the nested event. Corollary 4.2 orders the Pfaffian endpoints, and Lemma 4.3 with Proposition 5.1 supplies the entries used in Lean.",
+          "hypotheses": "For every 1 ≤ m < N, (1.1) and (5.25) specify the same open-range values, which the frozen target expresses using rational-function evaluation into ℚ.",
+          "reviewer": "site-review-VtuQusY_lucxPR2NDdDaBnzBZeNKCxpmhfKivWZHJdc",
+          "scope": "Conjecture 1.3 is the boundary assertion for cylinder nested arches. The half-plane denominator, arbitrary submatchings and Kasteleyn-entry dyadicity are distinct questions in the same preprint.",
+          "source_statement": "Conjecture 1.3 in arXiv:2611.26570v1, printed p. 4, (1.2), states R_k(k) = R_(k−1)(k) for every k ≥ 2, with the rational functions from Theorem 1.2."
+        },
+        "dependencies": "Definition 2.3, Theorem 1.2, (2.8), Corollary 4.2, Lemma 4.3, Proposition 5.1 and §5.4 provide the model, formula and regularity. The separate pinned Lean theorem supplies the proof of the equality.",
+        "domains": "m, N and k are natural indices constrained to the paper’s positive integer ranges. The interpolation family is valued in RatFunc ℚ and the evaluation points and matrix entries lie in ℚ.",
+        "evidence": {
+          "audit_sha256": "89bddabd6446892c6af6b5c68ce42cb2ac65c61fc506b985f5970fd98c1e4f6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ff5857bb0557e375d26bf114ca1091cd8d559e2e9d5c1c157644f9e8dc42d0f"
+        },
+        "nonvacuity": "The entries in (4.12) and (5.1)–(5.3) are rational functions of N for fixed endpoints. Theorem 1.2 constructs the matching family, and infinitely many open-range evaluations imply uniqueness for every positive index.",
+        "preparer": "site-publication-0529dfc8b3e007876ef7d330e02aa009f41bfabd",
+        "reviewer": "site-review-VtuQusY_lucxPR2NDdDaBnzBZeNKCxpmhfKivWZHJdc",
+        "source_sha256": "ce8876683f65fd28d9443230d452e7da1647988f95a10d9e93ccad028a613436",
+        "target_digest": "abc8f331da241fdc02f433c7c45ecd975c52ff473c70fd8c2f3435817d41bedb"
+      },
       "source": {
         "authors": [
           "Melda Akyazi-Zavadski",
@@ -36,7 +60,7 @@
         "revision": "0529dfc8b3e007876ef7d330e02aa009f41bfabd",
         "sha256": "ce8876683f65fd28d9443230d452e7da1647988f95a10d9e93ccad028a613436"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "abc8f331da241fdc02f433c7c45ecd975c52ff473c70fd8c2f3435817d41bedb"
     }
   }
