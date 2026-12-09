@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m = 1 the ordered matrix has one white and one black index. At m = N the paper obtains the actual probability by (2.8) and the last sentence of Corollary 4.2 uses a Pfaffian for m = N−1.",
+      "clause": "nested-arch-event",
+      "conclusion": "The parity branches in cylinderMatrix select the four ordered entries in §4.2. The Pfaffian sums each pair partition once by sorting the two entries of each pair and then their first entries, with the permutation sign and the product of paired matrix entries.",
+      "definitions": "The pairs {i, 2m+1−i} define the nested submatching in the O(1) loop model on the semi-infinite cylinder of circumference 2N. Corollary 4.2 represents its probability using a matrix for m prescribed dimers, with vertex order white then black for each dimer.",
+      "dependencies": "Definition 2.3 specifies the event. Corollary 4.2 and its proof give the orientation and cancellation of the signs in (4.4). Section 5.4 uses that same identity in (5.25).",
+      "hypotheses": "The event itself exists for 1 ≤ m ≤ N. Corollary 4.2 on the graph with n = N−1 supplies the matrix with 2m endpoints for 1 ≤ m ≤ n, which is exactly the strict range m < N in the interpolation premise.",
+      "nonvacuity": "For each positive m the strict range contains N = m+1 and every larger integer. Theorem 1.2 and (5.25) supply a rational function agreeing with the displayed Pfaffian on that range.",
+      "quantifiers": "Definition 2.3 prescribes the partners for every i from 1 through m. The open-range identity applies for every pair of integers 1 ≤ m < N.",
+      "scope_and_credit": "Akyazi-Zavadski, Berestycki and Chhita provide the probability identification for nested arches. The frozen Lean proposition uses its explicit algebraic value as the interpolation data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal of H vanishes by antisymmetry and the j sum is empty at b = 1. For N < c ≤ 2m or N < max(a,b) ≤ 2m, the factor at N gives the required zero extension while 4N² minus the square of each denominator index stays positive.",
+      "clause": "pfaffian-matrix-entries",
+      "conclusion": "The signed p terms enter f00 with a plus for r and a minus for s, followed by −sgn(s−r). The mixed entry f10 has the white p sum and the delta for r=s. The f01 block is −f10 with r,s exchanged. H uses the printed alternating signs, factorials, X0 and X1, and signed integer product bounds.",
+      "definitions": "The white weight is the binomial with upper index c−1 and lower index 2r−c+2. The black sum terminates when 2r−c−m+2 becomes negative, with m here the summation index. The entries use the signed Catalan product in (4.12) and the skew-symmetric H of (5.1)–(5.3).",
+      "dependencies": "Lemma 4.3 gives (4.8)–(4.11), equation (4.12) gives the signed p term, and Proposition 5.1 gives the product, signed sum and polynomials in (5.1)–(5.3). The zero extension is established on pp. 30 and 37.",
+      "hypotheses": "The indices c are at most 2m. All indices a in paired factors and j in the summand satisfy a,j < 2m ≤ 2N for m ≤ N. When 1 ≤ j < b < a, the factorial arguments in the summand are nonnegative, so natural subtraction gives the printed indices.",
+      "nonvacuity": "At each N ≥ m ≥ 1 the entry formulas define rational values. The summation ranges are finite, the factorials in the denominators are positive, and each variable denominator has index strictly less than 2N.",
+      "quantifiers": "For each 0 ≤ r,s < m, Lemma 4.3 gives one entry for each pair of colors. The white sums run from r+2 through 2r+2 and the black sums from 1 through 2r+2, with the corresponding bounds from s in the second coordinate.",
+      "scope_and_credit": "These are the published Kasteleyn-entry formulas of Akyazi-Zavadski, Berestycki and Chhita specialized to ordered nested-arch endpoints. The Lean definitions transcribe the formulas used by the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise starts at N = m+1 for each m ≥ 1 and allows the unused index m = 0 to take any value. For k = m ≥ 2, the conjecture compares the resulting continuation at N = m with the predecessor’s open-range value.",
+      "clause": "rational-function-interpolation",
+      "conclusion": "Agreement on the infinitely many integer points N > m determines the rational function uniquely. After dropping the finitely many roots of reduced denominators, the cross-multiplied polynomials agree on an infinite set and are equal.",
+      "definitions": "RatFunc ℚ represents the field ℚ(X), where X denotes the cylinder parameter N. RatFunc.eval with the identity coefficient homomorphism specializes X at the rational cast of N.",
+      "dependencies": "Theorem 1.2 and its proof in §5.4 give existence and the explicit representation. Uniqueness uses the finite root sets of nonzero polynomials over ℚ and the infinitude of the integer tail.",
+      "hypotheses": "Equation (1.1) fixes R_m on the open range and (5.25) supplies exactly the right-hand side used in Lean. Every point N in this range has a nonzero denominator in the explicit formula.",
+      "nonvacuity": "Section 5.4 constructs the rational function for each positive m by taking the Pfaffian over ℚ(X), and its rational evaluations give (5.25) on the open range. Extending the family by a zero function at index zero realizes the Lean premise.",
+      "quantifiers": "Theorem 1.2 supplies one rational function for every positive integer m, with its values specified for every integer N > m. Lean quantifies over families R and requires both inequalities for every m and N.",
+      "scope_and_credit": "Theorem 1.2 is the paper authors’ open-range rationality theorem. It determines the family appearing in Conjecture 1.3, including under the universally quantified Lean formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first requested index is k = 2 and pairs R_2 with R_1, both at 2. The paper treats k = 1 separately using Romik’s equation (7), so R_0 plays no role in the conjecture.",
+      "clause": "boundary-equality",
+      "conclusion": "The frozen conclusion equates eval at k of R k with eval at k of R (k−1), exactly (1.2). Equation (2.8) then identifies their common value with 1/A_k, the reciprocal count of alternating-sign matrices of order k.",
+      "definitions": "The two expressions evaluate the rational continuations R_k and R_(k−1) at the same cylinder parameter k. The natural index k−1 is the ordinary positive predecessor for k ≥ 2.",
+      "dependencies": "Use Theorem 1.2 to identify both continuations and §5.4 for regularity. Equation (2.8) identifies the boundary probability. The pinned TrureTuring theorem separately proves that both evaluations equal the Pfaffian of size 2(k−1).",
+      "hypotheses": "Section 5.4 proves regularity of R_k at k from the explicit denominators. For R_(k−1), k lies in its strict open range. The infinitely many open-range values determine both functions, so Lean’s total evaluation gives their ordinary values at k.",
+      "nonvacuity": "Theorem 1.2 supplies the family, with §5.4 ensuring that both sides denote regular evaluations for every requested k. Thus the frozen implication tests the full boundary assertion on the actual family of rational continuations.",
+      "quantifiers": "Conjecture 1.3 requires equality for every integer k ≥ 2. Lean quantifies over all natural k with 2 ≤ k, which indexes exactly this set of integers.",
+      "scope_and_credit": "Akyazi-Zavadski, Berestycki and Chhita state (1.2), prove regularity and report exact checks for 2 ≤ k ≤ 8. The full Lean equality is credited to the TrureTuring contributors through the pinned boundary theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ff5857bb0557e375d26bf114ca1091cd8d559e2e9d5c1c157644f9e8dc42d0f",
+  "repository": "lean4human/L4H-20261209-133650-3ABD-AkyaziZavadskiRomikCylinderBoundary",
+  "reviewer_operation": "site-review-VtuQusY_lucxPR2NDdDaBnzBZeNKCxpmhfKivWZHJdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the nested event, its published ordered Pfaffian, every value required to identify the rational continuations, and the full boundary equality. Definition 2.3 and §§4.1–5.4 justify replacing the open-range probabilities by the explicit rational formulas. Theorem 1.2 gives existence, infinitely many tail evaluations give uniqueness at each positive index, and §5.4 gives regularity. Thus evaluating the unique family in Lean captures (1.2) at all and exactly the indices k ≥ 2.",
+  "source_digest": "ce8876683f65fd28d9443230d452e7da1647988f95a10d9e93ccad028a613436",
+  "target_id": "proposition"
+}
