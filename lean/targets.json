@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133650-3ABD-AkyaziZavadskiRomikCylinderBoundary",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the completely packed \\(O(1)\\) loop model on the semi-infinite cylinder \\(\\mathcal C_N\\) of circumference \\(2N\\). For \\(1\\le m\\le N\\), let \\(F_m\\) be the event that boundary point \\(i\\) is paired with \\(2m+1-i\\) for each \\(1\\le i\\le m\\).\n\nFor each \\(m\\ge 1\\), let \\(R_m(X)\\in\\mathbb Q(X)\\) be the rational function of Theorem 1.2, determined by \\(R_m(N)=\\mathbb P_{\\mathcal C_N}(F_m)\\) for every integer \\(N>m\\). Prove that for every integer \\(k\\ge 2\\),\n\\[\nR_k(k)=R_{k-1}(k).\n\\]",
+          "title": "Nested-arch boundary equality for Romik’s cylinder rationality problem (Conjecture 1.3)",
+          "value": "The equality extends the rational formula for a nested boundary submatching to the smallest cylinder that can support it. The common boundary value is the reciprocal of the number of alternating-sign matrices of order k, by equation (2.8)."
+        },
+        "zh": {
+          "statement": "考虑周长为 \\(2N\\) 的半无限圆柱 \\(\\mathcal C_N\\) 上的完全填充 \\(O(1)\\) 环模型。对 \\(1\\le m\\le N\\)，记 \\(F_m\\) 为下述事件：对每个 \\(1\\le i\\le m\\)，边界点 \\(i\\) 与 \\(2m+1-i\\) 配对。\n\n对每个 \\(m\\ge 1\\)，令 \\(R_m(X)\\in\\mathbb Q(X)\\) 为定理 1.2 的有理函数，由所有整数 \\(N>m\\) 处的值 \\(R_m(N)=\\mathbb P_{\\mathcal C_N}(F_m)\\) 唯一确定。证明对每个整数 \\(k\\ge 2\\)，\n\\[\nR_k(k)=R_{k-1}(k).\n\\]",
+          "title": "Romik 圆柱渗流的嵌套拱边界等式（猜想 1.3）",
+          "value": "该等式将嵌套边界子匹配的有理函数公式延拓到可容纳该事件的最小圆柱。由式 (2.8)，共同的边界值是 k 阶交错符号矩阵数的倒数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melda Akyazi-Zavadski",
+          "Nathanaël Berestycki",
+          "Sunil Chhita"
+        ],
+        "locator": "arXiv:2611.26570v1, Conjecture 1.3, equation (1.2) (printed p. 4), using Theorem 1.2 (printed p. 3).",
+        "path": "README.md",
+        "prior_credit": "Akyazi-Zavadski, Berestycki and Chhita prove the open-range Pfaffian formula, its rationality and boundary regularity, and report exact checks for 2 ≤ k ≤ 8. Equation (2.8) identifies the cylindrical boundary probability. The TrureTuring contributors prove the full boundary equality from the published open-range Pfaffian identity in RomikRational.source_rationalCylinder_boundary.",
+        "revision": "0529dfc8b3e007876ef7d330e02aa009f41bfabd",
+        "sha256": "ce8876683f65fd28d9443230d452e7da1647988f95a10d9e93ccad028a613436"
+      },
+      "state": "preparing",
+      "target_digest": "abc8f331da241fdc02f433c7c45ecd975c52ff473c70fd8c2f3435817d41bedb"
+    }
+  }
 }
